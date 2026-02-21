@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 快乐拼读 | 儿童自然拼读练习工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 主页 -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <h1>🌈 快乐拼读</h1>
+                <p class="subtitle">让学习自然拼读变得有趣！</p>
+            </div>
+            <div class="menu-grid">
+                <button class="menu-card" onclick="showPage('practice-page')">
+                    <span class="icon">🎮</span>
+                    <span class="label">开始练习</span>
+                </button>
+                <button class="menu-card" onclick="showPage('words-page')">
+                    <span class="icon">📚</span>
+                    <span class="label">单词管理</span>
+                </button>
+                <button class="menu-card" onclick="showPage('progress-page')">
+                    <span class="icon">📊</span>
+                    <span class="label">学习进度</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 练习页面 -->
+        <section id="practice-page" class="page">
+            <header class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">←</button>
+                <h2>🎮 练习时间</h2>
+            </header>
+            <div id="practice-content" class="practice-area">
+                <!-- 动态内容 -->
+            </div>
+        </section>
+
+        <!-- 单词管理页面 -->
+        <section id="words-page" class="page">
+            <header class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">←</button>
+                <h2>📚 单词管理</h2>
+            </header>
+            <div class="words-container">
+                <div class="add-word-form">
+                    <input type="text" id="new-word" placeholder="输入英文单词" maxlength="20">
+                    <button onclick="addWord()">➕ 添加</button>
+                </div>
+                <div id="word-list" class="word-list">
+                    <!-- 动态单词列表 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 进度页面 -->
+        <section id="progress-page" class="page">
+            <header class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">←</button>
+                <h2>📊 学习进度</h2>
+            </header>
+            <div class="progress-container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" id="total-sessions">0</span>
+                        <span class="stat-label">练习次数</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="total-words">0</span>
+                        <span class="stat-label">已学单词</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="correct-rate">0%</span>
+                        <span class="stat-label">正确率</span>
+                    </div>
+                </div>
+                <div class="streak-section">
+                    <div class="streak-display">
+                        <span class="streak-icon">🔥</span>
+                        <span class="streak-count" id="streak-days">0</span>
+                        <span class="streak-label">连续学习天数</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 庆祝动画 -->
+    <div id="celebration" class="celebration hidden">
+        <div class="confetti">🎉</div>
+        <div class="message">太棒了！继续加油！</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
